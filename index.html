@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>iDevice Doctorz — Fast, Friendly Repair</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="iDevice Doctorz repairs iPhone, iPad, Mac, and tablets. Book same-day service, get instant quotes, and chat with a technician." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#0f1216; --card:#141922; --accent:#34c759; --text:#e6e8eb; --muted:#9aa1aa; --danger:#ff3b30; --brand:#11161f;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    /* Layout */
+    .container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+    header.nav{
+      position:sticky;top:0;z-index:1000;background:rgba(15,18,22,.9);backdrop-filter:saturate(120%) blur(8px);
+      border-bottom:1px solid #22262e;
+    }
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img.logo{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#222}
+    .brand .name{font-weight:700;letter-spacing:.2px}
+    .nav-links{display:flex;gap:18px}
+    .nav-links a{padding:8px 10px;border-radius:8px}
+    .nav-links a:hover{background:#1a1f28}
+    .hamburger{display:none;cursor:pointer;font-size:24px}
+    @media (max-width:820px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .mobile-menu{display:none;flex-direction:column;gap:10px;padding:10px 0}
+      .mobile-menu a{padding:10px;border-radius:8px;background:#1a1f28}
+      .mobile-open{display:flex}
+    }
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,#0f1216 0%,#101520 100%);padding:40px 0 30px}
+    .hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+    @media (max-width:920px){.hero-inner{grid-template-columns:1fr}}
+    .hero-card{
+      background:var(--card);border:1px solid #22262e;border-radius:16px;padding:22px;box-shadow:0 10px 24px rgba(0,0,0,.25); 
+    }
+    .hero h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .hero-card-logo{
+      border-radius: 9%;
+    }
+    .chip{display:inline-flex;align-items:center;gap:8px;background:#18202b;color:#b7c0cc;border:1px solid #243042;padding:6px 10px;border-radius:999px;font-size:13px}
+    .cta-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid #243042;background:#18202b;color:#dbe2ea}
+    .btn-primary{background:var(--accent);color:#04220f;border:1px solid #2db253;font-weight:700;}
+    .btn-danger{background:var(--danger);color:#2a0b0b;border-color:#d2332b}
+    .badge-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .badge{background:#121824;border:1px dashed #233044;color:#b7c0cc;padding:6px 10px;border-radius:999px;font-size:12px}
+
+    /* Services */
+    section{padding:32px 0}
+    h2.section-title{font-size:22px;margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid #22262e;border-radius:14px;padding:16px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+    .price{margin-top:10px;font-weight:700}
+    .actions{display:flex;gap:8px;margin-top:12px}
+
+    /* Filter pills */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+    .pill{padding:8px 12px;border:1px solid #243042;background:#151c26;color:#b7c0cc;border-radius:999px;cursor:pointer;font-size:13px}
+    .pill.active{background:#203042;border-color:#2f4766;color:#e6e8eb}
+
+    /* Diagnostic wizard */
+    .wizard{background:var(--card);border:1px solid #22262e;border-radius:16px;padding:18px;margin-top:8px}
+    .wizard-step{display:none}
+    .wizard-step.active{display:block}
+    .wizard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .opt{padding:10px 12px;border:1px solid #243042;border-radius:10px;cursor:pointer}
+    .opt.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(52,199,89,.25)}
+    #hidden-button {visibility:hidden}
+
+    /* Form */
+    form{display:grid;gap:10px}
+    input,select,textarea{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid #243042;background:#0f141d;color:#e6e8eb
+    }
+    .form-hint{color:#9aa1aa;font-size:12px}
+    .error{color:#ffb4b1;font-size:12px}
+    .success{color:#B9FBC0;font-size:13px}
+
+    /* FAQ */
+    .faq-item{border:1px solid #22262e;border-radius:12px;overflow:hidden;background:#131923}
+    .faq-q{padding:12px;font-weight:600;cursor:pointer}
+    .faq-a{padding:0 12px 12px;color:#b7c0cc;display:none}
+    .faq-item.open .faq-a{display:block}
+
+    /* Footer */
+    footer{border-top:1px solid #22262e;background:#0e131b;padding:20px 0;color:#9aa1aa}
+    .foot-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .social{display:flex;gap:12px}
+    .social a{padding:6px 10px;border:1px solid #243042;border-radius:999px}
+
+    /* Toast */
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#121824;border:1px solid #2b3440;color:#e6e8eb;padding:10px 14px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25);display:none}
+    .toast.show{display:block}
+  </style>
+
+  <!-- Local Business structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"iDevice Doctorz",
+    "image":"/home/dlaroche/Documents/business_website/icon.jpg",
+    "description":"iPhone, iPad, and Mac repairs.",
+    "address":{"@type":"PostalAddress","addressLocality":"Lower Brule","addressRegion":"SD","postalCode":"57548","addressCountry":"US"},
+    "areaServed":"Lower Brule, SD",
+    "openingHours":"Mo,Tu,We,Th,Fr 09:00-18:00",
+    "telephone":"+1-605-299-9727",
+    "url":"http://www.idevicedoctorz.com",
+    "priceRange":"$$",
+    "sameAs":[]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container nav-row">
+      <div class="brand">
+        <!-- Replace src with your logo asset -->
+        <img class="logo" src="http://www.idevicedoctorz.com/icon.jpg" alt="iDevice Doctorz logo" />
+        <div class="name">iDevice Doctorz</div>
+      </div>
+      <nav class="nav-links" aria-label="primary">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#booking">Book</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hamburger" aria-label="menu" role="button">☰</div>
+    </div>
+
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-card">
+        <span class="chip">Great parts • Warranty</span>
+        <h1>Fast, friendly repair for your iPhone, iPad, and Mac.</h1>
+        <p>Walk‑in or book online. Most screen repairs done in under 60 minutes.</p>
+        <div class="cta-row">
+          <a href="#booking" class="btn btn-primary">Book now</a>
+          <a href="#services" class="btn">View services</a>
+          <button class="btn btn-danger" id="panicBtn" aria-label="Emergency help">Emergency device rescue</button>
+        </div>
+        <div class="badge-list">
+          <div class="badge">Battery replacement</div>
+          <div class="badge">Data recovery</div>
+          <div class="badge">Water damage</div>
+          <div class="badge">Charging issues</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="hero-card-logo" src="http://www.idevicedoctorz.com/logo.jpg" alt="Technician holding tablet with device diagnostics" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Popular services</h2>
+
+      <div class="filters" role="tablist" aria-label="Device filters">
+        <button class="pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="pill" data-filter="iphone" role="tab">iPhone</button>
+        <button class="pill" data-filter="ipad" role="tab">iPad</button>
+        <button class="pill" data-filter="mac" role="tab">Mac</button>
+        <button class="pill" data-filter="other" role="tab">Other</button>
+      </div>
+
+      <div class="grid" id="serviceGrid" aria-live="polite">
+        <!-- Cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnostic Wizard -->
+  <section id="diagnostics">
+    <div class="container">
+      <h2 class="section-title">Quick diagnostic wizard</h2>
+      <p class="form-hint">Answer a few questions to get an instant estimate and recommended service path.</p>
+      <div class="wizard" id="wizard">
+        <div class="wizard-step active" data-step="1">
+          <strong>Step 1: Choose device</strong>
+          <div class="row" id="wizDevices">
+            <!-- Options by JS -->
+          </div>
+        </div>
+        <div class="wizard-step" data-step="2">
+          <strong>Step 2: What’s the issue?</strong>
+          <div class="row" id="wizIssues">
+            <!-- Options by JS -->
+          </div>
+        </div>
+        <div class="wizard-step" data-step="3">
+          <strong>Step 3: Severity</strong>
+          <div class="row" id="wizSeverity">
+            <!-- Options by JS -->
+          </div>
+        </div>
+        <div class="wizard-step" data-step="4">
+          <strong>Result</strong>
+          <p id="wizResult" style="margin-top:8px"></p>
+          <div class="actions">
+            <a href="#booking" class="btn btn-primary">Continue to booking</a>
+            <button class="btn" id="wizReset">Start over</button>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn" id="wizPrev" disabled>Back</button>
+          <button class="btn btn-primary" id="wizNext">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title">Book your repair</h2>
+      <form id="bookingForm" novalidate>
+        <div class="grid">
+          <div class="card">
+            <h3>Contact details</h3>
+            <label>Full name
+              <input type="text" name="name" placeholder="Jane Doe" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="jane@example.com" required />
+            </label>
+            <label>Phone
+              <input type="tel" name="phone" placeholder="(555) 555‑5555" required />
+            </label>
+            <div class="error" id="contactErrors"></div>
+          </div>
+          <div class="card">
+            <h3>Device & issue</h3>
+            <label>Device type
+              <select name="device" required>
+                <option value="">Select device</option>
+                <option>iPhone</option>
+                <option>iPad</option>
+                <option>Mac</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Model
+              <input type="text" name="model" placeholder="iPhone 13 Pro" required />
+            </label>
+            <label>Issue description
+              <textarea name="issue" rows="4" placeholder="Cracked screen, won’t charge..." required></textarea>
+            </label>
+            <div class="form-hint">Add details like when it started, any recent drops, or liquid exposure.</div>
+            <div class="error" id="deviceErrors"></div>
+          </div>
+          <div class="card">
+            <h3>Preferred time</h3>
+            <label>Date
+              <input type="date" name="date" required />
+            </label>
+            <label>Time
+              <select name="time" required>
+                <option value="">Select time</option>
+                <option>09:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>01:00 PM</option>
+                <option>02:00 PM</option>
+                <option>03:00 PM</option>
+                <option>04:00 PM</option>
+              </select>
+            </label>
+            <label>Urgent?
+              <select name="urgent">
+                <option>No</option>
+                <option>Yes</option>
+              </select>
+            </label>
+            <div class="success" id="bookingSuccess" aria-live="polite"></div>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="hidden-button">Submit booking</button>
+              <button type="reset" class="btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="grid">
+        <div class="faq-item">
+          <div class="faq-q">How long do screen repairs take?</div>
+          <div class="faq-a">Most screens are completed within 30–60 minutes depending on model and inventory.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do you use genuine parts?</div>
+          <div class="faq-a">We source high-quality parts and offer a warranty. OEM availability varies by model.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is there a diagnosis fee?</div>
+          <div class="faq-a">Basic diagnostics are free. Advanced board-level work may have a bench fee applied to the repair.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can you recover data?</div>
+          <div class="faq-a">Yes. We offer logical and limited physical recovery depending on device state.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact & location</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Visit us</h3>
+          <p>Lower Brule, SD • Mon–Fri 9am–6pm</p>
+          <p>Call: <a href="tel:+16052999727">(605) 299‑9727</a></p>
+          <p>Email: <a href="mailto:idevicedoctorz2017@gmail.com">idevicedoctorz2017@gmail.com</a></p>
+          <div class="actions">
+            <a class="btn" href="#booking">Book appointment</a>
+            <a class="btn" href="#diagnostics">Run diagnostics</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Map</h3>
+          <div style="aspect-ratio:16/9;border:1px solid #243042;border-radius:10px;overflow:hidden">
+            <!-- Replace with your Google Maps embed -->
+            <iframe title="Map" width="100%" height="100%" src="https://maps.google.com/maps?q=iDevice%20Doctorz&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© <span id="year"></span> iDevice Doctorz</div>
+      <div class="social">
+        <a href="ttps://www.facebook.com/idevicedoctorz" aria-label="Facebook">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Emergency tips sent to your email.</div>
+
+  <script>
+    // State
+    const services = [
+      { id:1, title:"iPhone screen replacement", tag:"iphone", desc:"Crisp display, touch fixed, same‑day for most models.", price:"$99–$199" },
+      { id:2, title:"iPhone battery replacement", tag:"iphone", desc:"Restore peak performance and battery health.", price:"$69–$129" },
+      { id:3, title:"iPad glass/digitizer", tag:"ipad", desc:"Cracked glass, touch issues resolved.", price:"$129–$229" },
+      { id:4, title:"MacBook charging port", tag:"mac", desc:"USB‑C/MagSafe port replacement & board cleaning.", price:"$149–$279" },
+      { id:5, title:"Data recovery", tag:"other", desc:"Logical recovery and limited physical attempts.", price:"$119+" },
+      { id:6, title:"Water damage treatment", tag:"iphone", desc:"Ultrasonic clean, corrosion mitigation.", price:"$99+" },
+      { id:7, title:"iPad battery replacement", tag:"ipad", desc:"Extend tablet life; includes sealing and testing.", price:"$99–$189" },
+      { id:8, title:"MacBook keyboard/trackpad", tag:"mac", desc:"Sticky keys, trackpad drift—OEM‑grade parts.", price:"$149–$299" },
+      { id:9, title:"Board‑level repair", tag:"mac", desc:"No power, liquid damage, shorted rails.", price:"$199+" }
+    ];
+    const deviceOptions = ["iPhone","iPad","Mac","Other"];
+    const issueOptions = ["Cracked screen","Battery drains fast","Won’t charge","No power","Water damage","Data recovery"];
+    const severityOptions = ["Minor","Moderate","Severe"];
+
+    // Helpers
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const createEl = (tag, attrs={}) => {
+      const el = document.createElement(tag);
+      Object.entries(attrs).forEach(([k,v]) => {
+        if (k === "text") el.textContent = v;
+        else if (k === "html") el.innerHTML = v;
+        else el.setAttribute(k, v);
+      });
+      return el;
+    };
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const hamburger = document.querySelector(".hamburger");
+    const mobileMenu = $("#mobileMenu");
+    hamburger.addEventListener("click", () => mobileMenu.classList.toggle("mobile-open"));
+
+    // Smooth scroll
+    $$('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", e=>{
+        const id = a.getAttribute("href");
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:"smooth", block:"start"});
+          mobileMenu.classList.remove("mobile-open");
+        }
+      });
+    });
+
+    // Render services
+    const grid = $("#serviceGrid");
+    function renderServices(filter="all"){
+      grid.innerHTML = "";
+      services
+        .filter(s => filter === "all" ? true : s.tag === filter)
+        .forEach(s=>{
+          const card = createEl("div",{class:"card"});
+          card.innerHTML = `
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="price">${s.price}</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="#booking">Book</a>
+              <button class="btn" data-quote="${s.id}">Instant quote</button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      // quote buttons
+      $$("button[data-quote]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const svc = services.find(x=>x.id == btn.getAttribute("data-quote"));
+          showToast(`Estimated range for "${svc.title}": ${svc.price}`);
+        });
+      });
+    }
+    renderServices();
+
+    // Filters
+    $$(".pill").forEach(p=>{
+      p.addEventListener("click", ()=>{
+        $$(".pill").forEach(x=>x.classList.remove("active"));
+        p.classList.add("active");
+        renderServices(p.getAttribute("data-filter"));
+      });
+    });
+
+    // Diagnostic wizard
+    const wiz = $("#wizard");
+    const steps = $$(".wizard-step");
+    let currentStep = 0;
+    const wizState = { device:null, issue:null, severity:null };
+
+    function renderOpts(containerId, options){
+      const container = $("#"+containerId);
+      container.innerHTML = "";
+      options.forEach(opt=>{
+        const el = createEl("button",{class:"opt", type:"button", text:opt});
+        el.addEventListener("click", ()=>{
+          $$("#"+containerId+" .opt").forEach(x=>x.classList.remove("selected"));
+          el.classList.add("selected");
+          if (containerId === "wizDevices") wizState.device = opt;
+          if (containerId === "wizIssues") wizState.issue = opt;
+          if (containerId === "wizSeverity") wizState.severity = opt;
+        });
+        container.appendChild(el);
+      });
+    }
+    renderOpts("wizDevices", deviceOptions);
+    renderOpts("wizIssues", issueOptions);
+    renderOpts("wizSeverity", severityOptions);
+
+    function showStep(i){
+      steps.forEach((s,idx)=>s.classList.toggle("active", idx===i));
+      $("#wizPrev").disabled = i===0;
+      $("#wizNext").textContent = i===steps.length-1 ? "Finish" : "Next";
+    }
+    showStep(currentStep);
+
+    $("#wizPrev").addEventListener("click", ()=>{
+      currentStep = Math.max(0, currentStep-1);
+      showStep(currentStep);
+    });
+
+    $("#wizNext").addEventListener("click", ()=>{
+      if (currentStep === 0 && !wizState.device) return alert("Please choose a device.");
+      if (currentStep === 1 && !wizState.issue) return alert("Please choose an issue.");
+      if (currentStep === 2 && !wizState.severity) return alert("Please choose a severity.");
+      if (currentStep < steps.length-1){
+        currentStep++;
+        showStep(currentStep);
+        if (currentStep === steps.length-1){
+          const base = {
+            "Cracked screen": [99,199],
+            "Battery drains fast": [69,129],
+            "Won’t charge": [99,279],
+            "No power": [149,299],
+            "Water damage": [99,249],
+            "Data recovery": [119,399]
+          }[wizState.issue] || [99,299];
+          const sevFactor = {"Minor":1,"Moderate":1.2,"Severe":1.5}[wizState.severity] || 1;
+          const low = Math.round(base[0]*sevFactor);
+          const high = Math.round(base[1]*sevFactor);
+          $("#wizResult").textContent =
+            `${wizState.device} • ${wizState.issue} (${wizState.severity}) → Estimated ${low}–${high} USD.`;
+        }
+      } else {
+        document.querySelector('#booking').scrollIntoView({behavior:"smooth"});
+      }
+    });
+
+    $("#wizReset").addEventListener("click", ()=>{
+      wizState.device = wizState.issue = wizState.severity = null;
+      ["wizDevices","wizIssues","wizSeverity"].forEach(id=>renderOpts(id,
+        id==="wizDevices"?deviceOptions:id==="wizIssues"?issueOptions:severityOptions));
+      currentStep = 0; showStep(currentStep); $("#wizResult").textContent = "";
+    });
+
+    // Booking validation
+    const bookingForm = $("#bookingForm");
+    bookingForm.addEventListener("submit", e=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(bookingForm).entries());
+      const errs = [];
+      if (!data.name || data.name.trim().length < 2) errs.push("Enter your full name.");
+      if (!data.email || !/^\S+@\S+\.\S+$/.test(data.email)) errs.push("Enter a valid email.");
+      if (!data.phone || data.phone.replace(/\D/g,"").length < 7) errs.push("Enter a valid phone.");
+      const errs2 = [];
+      if (!data.device) errs2.push("Select a device.");
+      if (!data.model || data.model.trim().length < 2) errs2.push("Enter the model.");
+      if (!data.issue || data.issue.trim().length < 5) errs2.push("Describe the issue.");
+      $("#contactErrors").textContent = errs.join(" ");
+      $("#deviceErrors").textContent = errs2.join(" ");
+      if (errs.length || errs2.length) return;
+
+      // Simulated success
+      $("#bookingSuccess").textContent = "Thanks! We’ve received your request. A technician will confirm shortly.";
+      bookingForm.querySelector('button[type="submit"]').disabled = true;
+      setTimeout(()=>{
+        bookingForm.reset();
+        bookingForm.querySelector('button[type="submit"]').disabled = false;
+        $("#bookingSuccess").textContent = "";
+        alert("Booking submitted (demo). Connect this to your backend or email service.");
+      }, 1800);
+    });
+
+    // FAQ toggle
+    $$(".faq-item").forEach(item=>{
+      item.querySelector(".faq-q").addEventListener("click", ()=> item.classList.toggle("open"));
+    });
+
+    // Emergency toast
+    const toast = $("#toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 2500);
+    }
+    $("#panicBtn").addEventListener("click", ()=>{
+      showToast("If wet: power off, don’t charge, seek service ASAP.");
+    });
+  </script>
+</body>
+</html>
